@@ -1,0 +1,13 @@
+spring:
+  kafka:
+    listener:
+      auto-startup: false
+    admin:
+      auto-create: false
+
+tradestream:
+  strategy:
+    short-window: 2
+    long-window: 4
+  simulator:
+    enabled: false

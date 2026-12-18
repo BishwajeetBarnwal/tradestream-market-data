@@ -1,0 +1,43 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: tradestream
+  threads:
+    virtual:
+      enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        linger.ms: 5
+        compression.type: lz4
+    consumer:
+      group-id: tradestream
+      auto-offset-reset: latest
+      max-poll-records: 500
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+tradestream:
+  strategy:
+    short-window: 5
+    long-window: 20
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+    interval-ms: 200
+    start-prices:
+      AAPL: 228.50
+      MSFT: 441.20
+      JPM: 243.10
+      "[HSBA.L]": 8.95
+      "[VOD.L]": 0.71
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
